@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="creative-medium" content="interactive-prototype" />
+  <title>Polyglot — 多语言学习</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700&family=DM+Serif+Display&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://sf3-scmcdn-cn.feishucdn.com/obj/feishu-static/miaoda/coding-unpkg-sdk/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://sf3-scmcdn-cn.feishucdn.com/obj/feishu-static/miaoda/coding-unpkg-sdk/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://sf3-scmcdn-cn.feishucdn.com/obj/feishu-static/miaoda/coding-unpkg-sdk/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+  <script src="https://sf3-scmcdn-cn.feishucdn.com/obj/feishu-static/miaoda/coding-unpkg-sdk/echarts@5.6.0/dist/echarts.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="app-stage">
+    <div id="phone-frame">
+      <div id="root"></div>
+    </div>
+  </div>
+
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="pages/HomePage.jsx"></script>
+  <script type="text/babel" src="pages/LearnPage.jsx"></script>
+  <script type="text/babel" src="pages/ComparePage.jsx"></script>
+  <script type="text/babel" src="pages/StatsPage.jsx"></script>
+  <script type="text/babel" src="pages/ProfilePage.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+
+  <script>
+    // 宣告可升级为全栈应用
+    function announceUpgrade() {
+      window.parent.postMessage({ type: 'miaoda:upgrade:available', kind: 'interactive-prototype' }, '*');
+    }
+    announceUpgrade();
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', announceUpgrade, { once: true });
+    }
+  </script>
+</body>
+</html>
